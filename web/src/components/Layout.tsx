@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Route } from '../lib/router'
 import { useAppState } from '../lib/store'
+import { Logo } from './Logo'
 
 interface NavItem {
   readonly href: string
@@ -32,7 +33,7 @@ export function Layout({ route, children }: { readonly route: Route; readonly ch
     <div className="app">
       <header className="topbar">
         <a className="brand" href="#/" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">PM</span>
+          <Logo className="brand-logo" title="" />
           <span>
             Pay Mex
             <small>con tecnología Kiilonova</small>
@@ -67,9 +68,12 @@ export function Layout({ route, children }: { readonly route: Route; readonly ch
       </header>
       <main className="main">{children}</main>
       <footer className="footer">
-        <div>
-          <strong>PAY MEX</strong>
-          <p>Encontramos la oportunidad. Encontramos el abastecimiento. Conectamos el comercio.</p>
+        <div className="footer-brand">
+          <Logo className="footer-logo" title="" />
+          <div>
+            <strong>PAY MEX</strong>
+            <p>Encontramos la oportunidad. Encontramos el abastecimiento. Conectamos el comercio.</p>
+          </div>
         </div>
         <p className="muted small">
           Prototipo para inversionistas. Datos de demostración. No prometemos ganancias: construimos herramientas para
